@@ -1,15 +1,228 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width= , initial-scale=1.0">
-    <title> voila-bin</title>
-    <link rel="shortcut icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjlPiyIkBIgz5BFzv9m5iQtw1UA7NSZsNK7CEX3Kr48Q&s=10" type="image/x-icon">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voila-Bin</title>
 
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f6fa;
+    color: #252525;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 30px;
+    color: #6254d8;
+}
+
+header p {
+    color: #888;
+    margin-top: 6px;
+}
+
+.badge {
+    background: #e9e6ff;
+    color: #6254d8;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.input-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 35px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.input-box input {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+}
+
+.input-box button {
+    background: #6254d8;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.task:last-child {
+    border-bottom: none;
+}
+
+.task label {
+    cursor: pointer;
+}
+
+.delete {
+    color: #e45b65;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.trash-item {
+    background: #fff4f4;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    color: #999;
+    text-decoration: line-through;
+}
+
+.empty {
+    color: #aaa;
+    font-size: 14px;
+    padding: 15px 0;
+}
+
+/* CSS-only delete demonstration */
+
+#delete-task {
+    display: none;
+}
+
+#delete-task:checked ~ .dashboard .active-task {
+    display: none;
+}
+
+#delete-task:checked ~ .dashboard .trash-item {
+    display: block;
+}
+
+.trash-item {
+    display: none;
+}
+
+@media(max-width: 650px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .input-box {
+        flex-direction: column;
+    }
+
+    .input-box button {
+        width: 100%;
+    }
+}
+</style>
 </head>
-<body>
-    <nav>
 
-    
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>voila-bin.</h1>
+            <p>Your tasks, your space, your organization.</p>
+        </div>
+        <span class="badge">My Dashboard</span>
+    </header>
+
+    <input type="checkbox" id="delete-task">
+
+    <div class="input-box">
+        <input type="text" placeholder="What needs to be done?">
+        <button type="button">+ Add Task</button>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h2>My Tasks 📋</h2>
+
+            <div class="task active-task">
+                <label>
+                    <input type="checkbox">
+                    Complete project design
+                </label>
+
+                <label for="delete-task" class="delete">
+                    Delete
+                </label>
+            </div>
+
+            <div class="empty">
+                Stay productive and complete your tasks!
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Trash Stack 🗑️</h2>
+
+            <div class="trash-item">
+                Complete project design
+            </div>
+
+            <p class="empty">Deleted tasks will appear here.</p>
+        </div>
+
+    </div>
+
+</div>
+
 </body>
 </html>
