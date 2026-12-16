@@ -1,15 +1,571 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width= , initial-scale=1.0">
-    <title> voila-bin</title>
-    <link rel="shortcut icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjlPiyIkBIgz5BFzv9m5iQtw1UA7NSZsNK7CEX3Kr48Q&s=10" type="image/x-icon">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Voila-Bin | Task Manager</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+:root {
+    --primary: #7657f6;
+    --secondary: #a58bff;
+    --dark: #25213d;
+    --muted: #9692a9;
+}
+
+body {
+    min-height: 100vh;
+    background: #f7f6ff;
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+/* Animated Background */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    animation: float 8s ease-in-out infinite alternate;
+}
+
+body::before {
+    background: #c9baff;
+    top: -150px;
+    right: -100px;
+}
+
+body::after {
+    background: #e5c9ff;
+    bottom: -180px;
+    left: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(60px, 50px);
+    }
+}
+
+/* Container */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 55px;
+    animation: slideDown 1s ease;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    background: linear-gradient(
+        90deg,
+        #6545e8,
+        #b28aff,
+        #6545e8
+    );
+    background-size: 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: gradientMove 4s linear infinite;
+}
+
+.logo span {
+    color: #28223e;
+    -webkit-text-fill-color: #28223e;
+}
+
+@keyframes gradientMove {
+    to {
+        background-position: 200%;
+    }
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.profile {
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: #ffffffb8;
+    border: 1px solid #ffffff;
+    box-shadow: 0 8px 25px #6c56bb12;
+    font-size: 13px;
+    color: var(--primary);
+    transition: .4s;
+}
+
+.profile:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 25px #7657f644;
+}
+
+/* Welcome */
+
+.welcome {
+    margin-bottom: 35px;
+    animation: slideUp 1s ease;
+}
+
+.welcome h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+}
+
+.welcome h1 span {
+    color: var(--primary);
+}
+
+.welcome p {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Add Task */
+
+.add-task {
+    display: flex;
+    gap: 12px;
+    padding: 15px;
+    background: #ffffffc9;
+    backdrop-filter: blur(20px);
+    border: 1px solid white;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px #6550ad12;
+    margin-bottom: 35px;
+    animation: slideUp 1.2s ease;
+    transition: .4s;
+}
+
+.add-task:focus-within {
+    box-shadow: 0 12px 35px #7657f633;
+    transform: translateY(-3px);
+}
+
+.add-task input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+.add-task button {
+    border: none;
+    padding: 13px 27px;
+    border-radius: 11px;
+    background: linear-gradient(135deg,#7657f6,#a18aff);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .4s;
+    box-shadow: 0 5px 15px #7657f644;
+}
+
+.add-task button:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 25px #7657f677;
+}
+
+.add-task button:active {
+    transform: scale(.96);
+}
+
+/* Dashboard */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.card {
+    background: #ffffffb8;
+    backdrop-filter: blur(20px);
+    border: 1px solid #ffffff;
+    border-radius: 20px;
+    padding: 27px;
+    box-shadow: 0 12px 40px #443a7910;
+    transition: .4s;
+    animation: cardReveal .9s ease both;
+}
+
+.card:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px #443a7920;
+}
+
+/* Card Header */
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.card-header h2 {
+    font-size: 18px;
+}
+
+.count {
+    background: #eeeaff;
+    color: var(--primary);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Tasks */
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid #eeecf5;
+    animation: slideUp .8s ease both;
+    transition: .3s;
+}
+
+.task:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.task:nth-child(3) {
+    animation-delay: .4s;
+}
+
+.task:nth-child(4) {
+    animation-delay: .6s;
+}
+
+.task:hover {
+    padding-left: 8px;
+}
+
+.task label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.task input {
+    appearance: none;
+    width: 19px;
+    height: 19px;
+    border: 2px solid #c9bdfd;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.task input:checked {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.task input:checked::after {
+    content: "✓";
+    display: block;
+    color: white;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.task label span {
+    transition: .3s;
+}
+
+.task input:checked + span {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+.delete {
+    font-size: 12px;
+    color: #f16d80;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.delete:hover {
+    color: #d52e50;
+    transform: scale(1.12);
+}
+
+/* Trash */
+
+.trash-item {
+    padding: 16px;
+    background: #fff2f4;
+    border: 1px solid #ffe1e6;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    color: #a7a0ac;
+    font-size: 13px;
+    text-decoration: line-through;
+    transition: .3s;
+}
+
+.trash-item:hover {
+    transform: translateX(6px);
+    background: #ffe8ec;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px 10px;
+    color: #aaa6b8;
+}
+
+.trash-icon {
+    font-size: 40px;
+    display: inline-block;
+    animation: trashFloat 3s ease-in-out infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes trashFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.empty h3 {
+    font-size: 16px;
+    color: #77728c;
+    margin-bottom: 8px;
+}
+
+.empty p {
+    font-size: 13px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    margin-top: 55px;
+    font-size: 12px;
+    color: #aaa5bc;
+    animation: fadeIn 2s ease;
+}
+
+/* Animations */
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Mobile */
+
+@media(max-width:700px) {
+
+    .container {
+        padding: 30px 18px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+
+    .add-task {
+        flex-direction: column;
+    }
+
+    .add-task button {
+        width: 100%;
+    }
+
+    header {
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
 </head>
-<body>
-    <nav>
 
-    
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <div class="logo">voila<span>-bin.</span></div>
+            <p class="subtitle">A little space for a productive life.</p>
+        </div>
+
+        <div class="profile">✦ My Dashboard</div>
+    </header>
+
+    <section class="welcome">
+        <h1>Stay focused. <span>Get things done.</span></h1>
+        <p>Organize your tasks and keep your workspace clean.</p>
+    </section>
+
+    <div class="add-task">
+        <input type="text" placeholder="✎  Add a new task...">
+        <button type="button">+ Add Task</button>
+    </div>
+
+    <section class="dashboard">
+
+        <div class="card">
+
+            <div class="card-header">
+                <h2>📋 My Tasks</h2>
+                <span class="count">03 Tasks</span>
+            </div>
+
+            <div class="task">
+                <label>
+                    <input type="checkbox">
+                    <span>Complete project design</span>
+                </label>
+                <span class="delete">Delete</span>
+            </div>
+
+            <div class="task">
+                <label>
+                    <input type="checkbox">
+                    <span>Prepare presentation</span>
+                </label>
+                <span class="delete">Delete</span>
+            </div>
+
+            <div class="task">
+                <label>
+                    <input type="checkbox">
+                    <span>Organize study materials</span>
+                </label>
+                <span class="delete">Delete</span>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-header">
+                <h2>🗑️ Trash Stack</h2>
+                <span class="count">Trash</span>
+            </div>
+
+            <div class="empty">
+                <div class="trash-icon">🗑️</div>
+                <h3>Nothing here yet!</h3>
+                <p>Deleted tasks will appear here.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 Voila-Bin. Keep it simple. Keep it productive.
+    </footer>
+
+</div>
+
 </body>
 </html>
