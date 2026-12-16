@@ -1,15 +1,396 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width= , initial-scale=1.0">
-    <title> voila-bin</title>
-    <link rel="shortcut icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjlPiyIkBIgz5BFzv9m5iQtw1UA7NSZsNK7CEX3Kr48Q&s=10" type="image/x-icon">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voila-Bin | Task Manager</title>
 
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f5f5fb;
+    color: #25243a;
+    min-height: 100vh;
+}
+
+/* Background */
+
+.background {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #ded9ff;
+    filter: blur(100px);
+    border-radius: 50%;
+    top: -150px;
+    right: -100px;
+    z-index: -1;
+}
+
+/* Main Container */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 25px;
+}
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+    animation: fadeDown .8s ease;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    color: #6956df;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #25243a;
+}
+
+.subtitle {
+    color: #9694a8;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.profile {
+    background: white;
+    padding: 11px 18px;
+    border-radius: 30px;
+    color: #6956df;
+    font-size: 13px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+/* Welcome */
+
+.welcome {
+    margin-bottom: 30px;
+    animation: fadeUp .8s ease;
+}
+
+.welcome h1 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #9694a8;
+    font-size: 14px;
+}
+
+/* Input */
+
+.add-task {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 30px #302b6410;
+    animation: fadeUp 1s ease;
+}
+
+.add-task input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px;
+    font-size: 14px;
+    background: transparent;
+}
+
+.add-task button {
+    background: linear-gradient(135deg,#7966f2,#5845ce);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.add-task button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #6956df55;
+}
+
+/* Dashboard */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.card {
+    background: rgba(255,255,255,.9);
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #302b640d;
+    animation: fadeUp 1.2s ease;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #302b6415;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.card-header h2 {
+    font-size: 18px;
+}
+
+.count {
+    background: #eeeaff;
+    color: #6956df;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* Task */
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 0;
+    border-bottom: 1px solid #f0eff5;
+    animation: fadeUp .6s ease;
+}
+
+.task:last-child {
+    border: none;
+}
+
+.task label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.task input {
+    accent-color: #6956df;
+    width: 17px;
+    height: 17px;
+}
+
+.task:has(input:checked) label span {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+.delete {
+    color: #f16b7a;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.delete:hover {
+    color: #c92f48;
+}
+
+/* Trash */
+
+.trash-item {
+    background: #fff5f5;
+    border: 1px solid #ffe6e8;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    color: #a2a0aa;
+    font-size: 13px;
+    text-decoration: line-through;
+    animation: fadeUp .6s ease;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px 10px;
+    color: #aaa8b7;
+    font-size: 13px;
+}
+
+.trash-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: #aaa8b7;
+    font-size: 12px;
+    margin-top: 45px;
+}
+
+/* Animations */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+
+@media(max-width:700px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        gap: 15px;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+
+    .add-task {
+        flex-direction: column;
+    }
+
+    .add-task button {
+        width: 100%;
+    }
+}
+</style>
 </head>
-<body>
-    <nav>
 
-    
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <header>
+        <div>
+            <div class="logo">voila<span>-bin.</span></div>
+            <p class="subtitle">A little space for a productive life.</p>
+        </div>
+
+        <div class="profile">✦ My Dashboard</div>
+    </header>
+
+    <section class="welcome">
+        <h1>Stay focused. Get things done.</h1>
+        <p>Organize your tasks and keep your workspace clean.</p>
+    </section>
+
+    <div class="add-task">
+        <input type="text" placeholder="✎  Add a new task...">
+        <button type="button">+ Add Task</button>
+    </div>
+
+    <section class="dashboard">
+
+        <!-- Task Section -->
+
+        <div class="card">
+
+            <div class="card-header">
+                <h2>📋 My Tasks</h2>
+                <span class="count">03 Tasks</span>
+            </div>
+
+            <div class="task">
+                <label>
+                    <input type="checkbox">
+                    <span>Complete project design</span>
+                </label>
+                <span class="delete">Delete</span>
+            </div>
+
+            <div class="task">
+                <label>
+                    <input type="checkbox">
+                    <span>Prepare presentation</span>
+                </label>
+                <span class="delete">Delete</span>
+            </div>
+
+            <div class="task">
+                <label>
+                    <input type="checkbox">
+                    <span>Organize study materials</span>
+                </label>
+                <span class="delete">Delete</span>
+            </div>
+
+        </div>
+
+        <!-- Trash Section -->
+
+        <div class="card">
+
+            <div class="card-header">
+                <h2>🗑️ Trash Stack</h2>
+                <span class="count">Trash</span>
+            </div>
+
+            <div class="empty">
+                <div class="trash-icon">🗑️</div>
+                <h3>Nothing here yet!</h3>
+                <p style="margin-top:8px">
+                    Deleted tasks will appear here.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 Voila-Bin. Keep it simple. Keep it productive.
+    </footer>
+
+</div>
+
 </body>
 </html>
